@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عند العودة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --t:#0ab5aa;--td:#047a75;--p:#e8559a;--pd:#a0185c;
+  --tk:#93c5fd;--kd:#1e3a5f;
+  --bg1:#eaf5fb;--bg2:#f0f7ea;
+  --paper:#ffffff;--border:#b8dde8;
+  --ink:#0a1520;--ink2:#1a2838;--ink3:#5a7888;
+}
+html,body{min-height:100vh;background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 100%);color:var(--ink);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.sc{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1;padding-bottom:52px}
+.sc.on{display:flex}
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--kd) 0%,#2a6070 55%,var(--t) 100%);position:relative;overflow:hidden}
+.cv-blob1{position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.15) 0%,transparent 65%)}
+.cv-blob2{position:absolute;bottom:-40px;left:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(10,181,170,.18) 0%,transparent 65%)}
+.cv-top{padding:44px 26px 0;position:relative;z-index:1}
+.cv-org{font-size:.8rem;font-weight:700;color:rgba(147,197,253,.55);letter-spacing:.06em}
+.cv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 26px;position:relative;z-index:1}
+.cv-tag{font-size:.85rem;font-weight:700;color:var(--tk);letter-spacing:.06em;margin-bottom:14px}
+.cv-h1{font-family:'Cairo',sans-serif;font-size:min(14vw,72px);font-weight:900;line-height:1.15;color:#fff;margin-bottom:14px}
+.cv-h1 em{color:var(--tk);font-style:normal;display:block}
+.cv-sub{font-size:1.18rem;color:rgba(255,255,255,.68);line-height:1.9;margin-bottom:32px;max-width:320px}
+.cv-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--t),var(--tk));border-radius:2px;margin-bottom:28px}
+.cv-bot{padding:0 26px 52px;position:relative;z-index:1}
+/* ROLE PICKER */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.role-btn{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 14px;cursor:pointer;text-align:center;transition:all .22s;backdrop-filter:blur(4px)}
+.role-btn:active{transform:scale(.97)}
+.role-btn.sel{border-color:var(--tk);background:rgba(147,197,253,.15);box-shadow:0 4px 18px rgba(147,197,253,.2)}
+.rb-ico{font-size:2.4rem;display:block;margin-bottom:8px}
+.rb-n{font-size:1.1rem;font-weight:700;color:#fff;display:block;margin-bottom:2px}
+.rb-d{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.5}
+.role-btn.sel .rb-n{color:var(--tk)}
+/* BUTTONS */
+.btn{display:flex;align-items:center;justify-content:center;padding:18px 24px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:700;width:100%;transition:transform .12s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn-t{background:linear-gradient(135deg,var(--t),var(--td));color:#fff;box-shadow:0 6px 24px rgba(10,181,170,.3)}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 6px 24px rgba(232,85,154,.28)}
+.btn-kd{background:var(--kd);color:#fff;box-shadow:0 6px 22px rgba(30,58,95,.25)}
+.btn-ghost{background:transparent;color:var(--td);border:2px solid var(--border)}
+/* NAV */
+.nav{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;background:rgba(234,245,251,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border)}
+.nav-back{background:none;border:none;color:var(--ink3);font-family:'Cairo',sans-serif;font-size:1rem;cursor:pointer}
+.nav-role{font-size:.85rem;font-weight:700;color:var(--t)}
+/* STEPS */
+.steps{display:flex;gap:0;padding:0 22px 16px}
+.step-dot{display:flex;align-items:center;flex:1}
+.sd-num{width:32px;height:32px;border-radius:50%;background:var(--border);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:.88rem;font-weight:700;flex-shrink:0;transition:all .3s}
+.sd-num.done{background:var(--td);color:#fff}
+.sd-num.cur{background:var(--p);color:#fff}
+.sd-line{flex:1;height:2px;background:var(--border);transition:background .3s}
+.sd-line.done{background:var(--td)}
+/* TYPE */
+.lbl{font-size:.9rem;font-weight:700;color:var(--t);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.h2{font-family:'Cairo',sans-serif;font-size:2.3rem;font-weight:900;color:var(--kd);margin-bottom:10px;line-height:1.25}
+.body{font-size:1.18rem;line-height:1.9;color:var(--ink2);margin-bottom:14px}
+.pad{padding:24px 22px 0}
+/* INFO CARDS */
+.info-card{background:var(--paper);border-radius:20px;border:1.5px solid var(--border);padding:20px;margin:0 22px 12px;box-shadow:0 2px 14px rgba(10,181,170,.07);display:flex;gap:14px;align-items:flex-start}
+.ic-ico{font-size:2rem;flex-shrink:0;width:44px;text-align:center}
+.ic-title{font-size:1.1rem;font-weight:700;color:var(--kd);margin-bottom:5px;line-height:1.4}
+.ic-body{font-size:1rem;line-height:1.8;color:var(--ink2)}
+.info-card.t{border-color:rgba(10,181,170,.25);background:rgba(10,181,170,.05)}
+.info-card.p{border-color:rgba(232,85,154,.22);background:rgba(232,85,154,.04)}
+.info-card.kd{border-color:rgba(30,58,95,.2);background:rgba(30,58,95,.04)}
+/* WARN */
+.warn-card{background:rgba(232,85,154,.07);border:1.5px solid rgba(232,85,154,.2);border-radius:16px;padding:18px;margin:0 22px 14px;border-right:4px solid var(--p)}
+/* CHAT BOX */
+.chat-box{margin:0 22px 16px;border-radius:20px;background:linear-gradient(135deg,var(--t) 0%,var(--kd) 100%);padding:24px;box-shadow:0 6px 26px rgba(10,181,170,.25)}
+.chat-lbl{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.chat-title{font-family:'Cairo',sans-serif;font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:6px}
+.chat-sub{font-size:1rem;color:rgba(255,255,255,.65);margin-bottom:16px;line-height:1.8}
+.chat-steps{display:flex;flex-direction:column;gap:8px}
+.chat-step{background:rgba(255,255,255,.1);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,255,255,.12)}
+.cs-num{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.88rem;font-weight:700;flex-shrink:0}
+.cs-text{font-size:.98rem;color:rgba(255,255,255,.88);line-height:1.8}
+.cs-text strong{color:#fff}
+/* ACCORDION */
+.acc{margin:0 22px 10px;border-radius:16px;border:1.5px solid var(--border);background:var(--paper);overflow:hidden}
+.acc-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s}
+.acc-head:active{background:rgba(10,181,170,.05)}
+.acc-title{font-size:1.12rem;font-weight:700;color:var(--kd);display:flex;align-items:center;gap:10px}
+.acc-arrow{font-size:.9rem;color:var(--ink3);transition:transform .25s}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-body.open{max-height:400px}
+.acc-inner{padding:0 18px 18px;font-size:1.02rem;line-height:1.85;color:var(--ink2);border-top:1px solid var(--border)}
+/* CHECKLIST */
+.checklist{margin:0 22px 14px}
+.cl-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.cl-item:last-child{border-bottom:none}
+.cl-item.done .cl-check{background:var(--t);border-color:var(--t);color:#fff}
+.cl-item.done .cl-text{color:var(--td);text-decoration:line-through;opacity:.65}
+.cl-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:transparent;transition:all .2s}
+.cl-text{font-size:1.05rem;line-height:1.75;color:var(--ink2);flex:1}
+/* FINAL */
+.final-hero{background:linear-gradient(150deg,var(--td) 0%,var(--kd) 100%);padding:48px 26px;text-align:center;position:relative;overflow:hidden}
+.fh-blob{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.12) 0%,transparent 65%)}
+.fh-blob2{position:absolute;bottom:-30px;left:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(232,85,154,.1) 0%,transparent 65%)}
+.fh-lbl{font-size:.72rem;font-weight:700;color:rgba(147,197,253,.5);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1}
+.fh-emoji{font-size:4rem;display:block;margin-bottom:14px;position:relative;z-index:1}
+.fh-title{font-family:'Cairo',sans-serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1.25;margin-bottom:10px;position:relative;z-index:1}
+.fh-sub{font-size:1.1rem;color:rgba(255,255,255,.68);line-height:1.9;max-width:300px;margin:0 auto 24px;position:relative;z-index:1}
+.hl-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;position:relative;z-index:1}
+.hl-n{font-family:'Cairo',sans-serif;font-size:2.8rem;font-weight:900;color:#fff;letter-spacing:.03em}
+.hl-s{font-size:.9rem;color:rgba(255,255,255,.5);margin-top:4px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.u{animation:up .5s ease both}
+</style>
+</head>
+<body>
+
+<!-- الغلاف -->
+<div id="s0" class="sc on">
+<div class="cover">
+  <div class="cv-blob1"></div><div class="cv-blob2"></div>
+  <div class="cv-top"><div class="cv-org">الائتلاف الإسرائيلي للصدمات النفسية</div></div>
+  <div class="cv-mid">
+    <div class="cv-tag u">دليل للطرفين</div>
+    <h1 class="cv-h1 u"><em>عند العودة.</em></h1>
+    <div class="cv-rule"></div>
+    <p class="cv-sub u">العودة أحياناً أصعب من المغادرة. دليل خطوة بخطوة — للعائد/ة وللعائلة.</p>
+    <div class="role-grid u" id="role-grid">
+      <div class="role-btn" onclick="pickRole(this,'soldier')"><span class="rb-ico">🪖</span><span class="rb-n">أنا العائد/ة</span><span class="rb-d">عدت للبيت</span></div>
+      <div class="role-btn" onclick="pickRole(this,'family')"><span class="rb-ico">🏠</span><span class="rb-n">أنا العائلة</span><span class="rb-d">عادوا إلينا</span></div>
+    </div>
+  </div>
+  <div class="cv-bot">
+    <button class="btn btn-t u" id="go-btn" onclick="go(1)" style="opacity:.4;pointer-events:none">نبدأ &#8592;</button>
+  </div>
+</div>
+</div>
+
+<!-- S1 -->
+<div id="s1" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(0)">رجوع &#8594;</button><span class="nav-role" id="nav-role1"></span></div>
+  <div class="steps" id="steps1"></div>
+  <div class="pad">
+    <div class="lbl">الخطوة الأولى</div>
+    <div class="h2" id="s1-title"></div>
+    <p class="body" id="s1-sub"></p>
+  </div>
+  <div id="s1-cards"></div>
+  <div style="padding:0 22px"><button class="btn btn-t" onclick="go(2)">التالي &#8592;</button></div>
+</div>
+
+<!-- S2 -->
+<div id="s2" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(1)">رجوع &#8594;</button><span class="nav-role" id="nav-role2"></span></div>
+  <div class="steps" id="steps2"></div>
+  <div class="pad">
+    <div class="lbl">الخطوة الثانية</div>
+    <div class="h2" id="s2-title"></div>
+    <p class="body" id="s2-sub"></p>
+  </div>
+  <div id="s2-cards"></div>
+  <div style="padding:0 22px"><button class="btn btn-t" onclick="go(3)">التالي &#8592;</button></div>
+</div>
+
+<!-- S3 -->
+<div id="s3" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(2)">رجوع &#8594;</button><span class="nav-role" id="nav-role3"></span></div>
+  <div class="steps" id="steps3"></div>
+  <div class="pad" style="margin-bottom:18px">
+    <div class="lbl">الخطوة الثالثة — أداة محورية</div>
+    <div class="h2">محادثة الـ١٠ دقائق</div>
+    <p class="body">أداة واحدة تساعد أكثر من أي محادثة طويلة. يمكن البدء بها في اليوم الأول.</p>
+  </div>
+  <div class="chat-box">
+    <div class="chat-lbl">بروتوكول المحادثة</div>
+    <div class="chat-title">١٠ دقائق — ٣ مراحل</div>
+    <div class="chat-sub">اجلسوا معاً. الهواتف جانباً. ليست "فرصة" — بل حضور حقيقي.</div>
+    <div class="chat-steps">
+      <div class="chat-step"><div class="cs-num">١</div><div class="cs-text"><strong>الدقيقة ١–٣:</strong> كل شخص يقول شيئاً واحداً كان صعباً. لا تعليق — فقط إنصات.</div></div>
+      <div class="chat-step"><div class="cs-num">٢</div><div class="cs-text"><strong>الدقيقة ٤–٧:</strong> كل شخص يقول شيئاً واحداً يفخر به من هذه الفترة. حتى لو صغيراً.</div></div>
+      <div class="chat-step"><div class="cs-num">٣</div><div class="cs-text"><strong>الدقيقة ٨–١٠:</strong> يقررون معاً: "ماذا سنفعل غداً — شيء واحد صغير معاً؟"</div></div>
+    </div>
+  </div>
+  <div id="s3-accordion"></div>
+  <div style="padding:4px 22px"><button class="btn btn-p" onclick="go(4)">الخطوة الأخيرة &#8592;</button></div>
+</div>
+
+<!-- S4 -->
+<div id="s4" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(3)">رجوع &#8594;</button><span class="nav-role" id="nav-role4"></span></div>
+  <div class="steps" id="steps4"></div>
+  <div class="pad" style="margin-bottom:16px">
+    <div class="lbl">الخطوة الرابعة — ملخص</div>
+    <div class="h2" id="s4-title"></div>
+    <p class="body" id="s4-sub"></p>
+  </div>
+  <div class="checklist" id="s4-checklist"></div>
+  <div style="padding:0 22px"><button class="btn btn-kd" onclick="go(5)">انتهينا &#8592;</button></div>
+</div>
+
+<!-- الختام -->
+<div id="s5" class="sc">
+  <div class="final-hero">
+    <div class="fh-blob"></div><div class="fh-blob2"></div>
+    <span class="fh-emoji u">🏠</span>
+    <div class="fh-lbl">✦ &nbsp; العودة للبيت &nbsp; ✦</div>
+    <div class="fh-title u">معاً مجدداً.</div>
+    <p class="fh-sub u">العودة عملية — وليست حدثاً. أعطوها الوقت والصبر والمحبة.</p>
+    <div class="hl-box">
+      <div class="hl-n">5486*</div>
+      <div class="hl-s">مركز الصمود الوطني — الائتلاف الإسرائيلي للصدمات النفسية</div>
+    </div>
+  </div>
+  <div style="padding:20px 22px 8px;background:linear-gradient(155deg,var(--bg1),var(--bg2))">
+    <button class="btn btn-ghost" onclick="go(0)">&#8635; للشاشة الرئيسية</button>
+  </div>
+</div>
+
+<script>
+var TOTAL=4, selRole='';
+
+var CONTENT={
+  soldier:{
+    label:'🪖 أنا العائد/ة',
+    s1:{
+      title:'ماذا تتوقع — منك',
+      sub:'الأيام الأولى بعد الخدمة معقدة. هذا طبيعي تماماً.',
+      cards:[
+        {ico:'😶',t:'t',title:'قد تشعر/ين بالانفصال',body:'الجسم عاد — والعقل لا يزال في الميدان. أحياناً يستغرق الدماغ أياماً حتى "يفهم" أن الأمر انتهى.'},
+        {ico:'🔊',t:'t',title:'حساسية للضوضاء والتغييرات',body:'الجسم كان في حالة تأهب — لا يُطفئها فوراً. ستمر تدريجياً.'},
+        {ico:'🤐',t:'kd',title:'ربما لا تريد/ين الكلام',body:'لا يجب أن تروي كل شيء في اليوم الأول. "أنا هنا — أحتاج بعض الوقت" — يكفي.'},
+        {ico:'💙',t:'p',title:'البيت تغيّر قليلاً',body:'العائلة أدارت الأمور وحدها. هناك تغييرات صغيرة. هذا ليس نقداً لك — بل تكيّف.'}
+      ]
+    },
+    s2:{
+      title:'ما لا تطالب به — من نفسك',
+      sub:'أحياناً نكون أقسى على أنفسنا مما ينبغي. بعض الأشياء يمكنك التخلي عنها.',
+      cards:[
+        {ico:'🚫',t:'p',title:'لست مضطراً/ة للعودة للوضع الطبيعي فوراً',body:'العودة عملية تستغرق أياماً وأسابيع. ضع/ي إيقاعك الخاص.'},
+        {ico:'🚫',t:'p',title:'لست مضطراً/ة لرواية كل شيء',body:'بعض تجاربك لك وحدك. لا إلزام بمشاركة ما لم يحن وقته.'},
+        {ico:'🚫',t:'p',title:'لست مضطراً/ة لتكون "بخير"',body:'حتى بعد العودة — يُسمح لك بالشعور بثقل أو تعب أو ارتباك. هذا جزء من العملية.'}
+      ]
+    },
+    s4:{
+      title:'خطواتك القادمة',
+      sub:'بعض الأشياء الصغيرة التي تساعد في الأيام الأولى:',
+      list:[
+        'أعطِ/ي نفسك يوماً بلا خطط — الجسم والنفس يحتاجان فراغاً',
+        'قل/ي لشريك/ة حياتك: "أنا هنا — ما زلت أتأقلم"',
+        'حدّد/ي محادثة الـ١٠ دقائق مع العائلة (انظر/ي الخطوة الثالثة)',
+        'حافظ/ي على روتين النوم — حتى لو صعب',
+        'تواصل/ي مع شخص ما إذا استمر الثقل أكثر من أسبوع'
+      ]
+    },
+    accordion:[
+      {title:'عندما "لا تفهم" العائلة',body:'لا يُفترض أن يفهموا — لم يعيشوا ذلك. ليس فشلاً منهم. "لا أتوقع أن تفهموا — أحتاج فقط أن تكونوا معي" — يكفي.'},
+      {title:'عندما يريدون المساعدة أكثر من اللازم',body:'يفتقدونك ويريدون التعويض. "أحبكم — أعطوني بعض المساحة" — طلب مشروع تماماً.'}
+    ]
+  },
+  family:{
+    label:'🏠 أنا العائلة',
+    s1:{
+      title:'ماذا تتوقع — منهم',
+      sub:'العائد/ة قد يكون/تكون مختلفاً/ة قليلاً. هذا طبيعي — ويمر.',
+      cards:[
+        {ico:'🤐',t:'t',title:'ربما لن يتحدثوا كثيراً',body:'هذا لا يعني أن هناك مشكلة. أحياناً يحتاج العائدون بضعة أيام من الصمت. لا تضغطوا.'},
+        {ico:'😤',t:'t',title:'ربما يكونون متوترين',body:'جهاز عصبي كان في حالة تأهب لا يهدأ فوراً. هذا ليس غضباً منكم. إنها عملية.'},
+        {ico:'👀',t:'kd',title:'ربما ينظرون بشكل مختلف',body:'عاشوا أشياء لم تروها. أحياناً يستغرق الأمر وقتاً للعودة للروتين. أعطوهم وقتاً.'},
+        {ico:'💤',t:'p',title:'الحاجة للراحة والهدوء',body:'الجسم متعب عميقاً. اسمحوا لهم بالنوم والجلوس وعدم فعل شيء — حتى لو بدا غريباً.'}
+      ]
+    },
+    s2:{
+      title:'ما لا تطالبوا به — منهم',
+      sub:'بعض الأشياء التي من الحب قد تُعقّد — من الجيد معرفتها.',
+      cards:[
+        {ico:'🚫',t:'p',title:'لا تطالبوا بالحديث فوراً',body:'"أخبرني كل شيء!" — قد يُنفّر. "أنا هنا عندما تريد/ين" — أسهل بكثير للسماع.'},
+        {ico:'🚫',t:'p',title:'لا تتوقعوا العودة للطبيعي فوراً',body:'منزلكم كان يسير بطريقة معينة — عادوا لنظام مختلف. أعطوهم وقتاً للمواءمة.'},
+        {ico:'🚫',t:'p',title:'لا تُثقلوا بالتحديثات',body:'اليوم الأول — ليس وقت "وثم كان..." و"لا تنسَ أن...". يوم هادئ أولاً.'}
+      ]
+    },
+    s4:{
+      title:'خطواتكم القادمة',
+      sub:'بعض الأشياء التي تجعل العودة أخف:',
+      list:[
+        'جيئوا/ي بحضن — وصمتوا/ي. لا تحتاجون كلاماً في اليوم الأول',
+        'أعدّوا/ي طعاماً يحبونه — بدون مناسبة كبيرة',
+        'حدّدوا محادثة الـ١٠ دقائق (انظر/ي الخطوة الثالثة) — مع الهواتف جانباً',
+        'قولوا "أنا سعيد/ة أنك هنا. لا حاجة لأي شيء الآن"',
+        'أعطوهم مساحة — و"أنا هنا عندما تريد/ين" بلا ضغط'
+      ]
+    },
+    accordion:[
+      {title:'عندما يبدو أنه/ها غير سعيد/ة',body:'هذا لا يعني الندم على العودة. أحياناً يأتي الفراغ قبل الفرح. أعطوهم وقتاً — وقولوا "أنا هنا".'},
+      {title:'عندما تشعرون بأنكم مرفوضون',body:'من الصعب رؤية شخص محبوب يريد الهدوء. "أفهم أنك تحتاج وقتاً — أنا هنا" — يساعد كثيراً كلينا.'}
+    ]
+  }
+};
+
+function pickRole(el,r){
+  document.querySelectorAll('.role-btn').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel'); selRole=r;
+  var btn=document.getElementById('go-btn');
+  if(btn){btn.style.opacity='1';btn.style.pointerEvents='auto';}
+}
+
+function go(n){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  var el=document.getElementById('s'+n); if(el) el.classList.add('on');
+  window.scrollTo(0,0);
+  if(n>=1&&n<=4) buildStep(n);
+}
+
+function buildStep(n){
+  var C=CONTENT[selRole]; if(!C) return;
+  var lbl=C.label;
+  ['nav-role1','nav-role2','nav-role3','nav-role4'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.textContent=lbl;
+  });
+  buildStepDots(n);
+  if(n===1){setText('s1-title',C.s1.title);setText('s1-sub',C.s1.sub);buildCards('s1-cards',C.s1.cards);}
+  if(n===2){setText('s2-title',C.s2.title);setText('s2-sub',C.s2.sub);buildCards('s2-cards',C.s2.cards);}
+  if(n===3) buildAccordion('s3-accordion',C.accordion);
+  if(n===4){setText('s4-title',C.s4.title);setText('s4-sub',C.s4.sub);buildChecklist('s4-checklist',C.s4.list);}
+}
+
+function setText(id,txt){var el=document.getElementById(id);if(el) el.textContent=txt;}
+
+function buildStepDots(cur){
+  ['steps1','steps2','steps3','steps4'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var h='';
+    for(var i=0;i<TOTAL;i++){
+      var cls=i<cur-1?'done':i===cur-1?'cur':'';
+      h+='<div class="step-dot"><div class="sd-num '+cls+'">'+(i+1)+'</div>';
+      if(i<TOTAL-1) h+='<div class="sd-line'+(i<cur-1?' done':'')+'"></div>';
+      h+='</div>';
+    }
+    el.innerHTML=h;
+  });
+}
+
+function buildCards(id,cards){
+  var c=document.getElementById(id); if(!c) return;
+  c.innerHTML=cards.map(function(card){
+    var cls='info-card'+(card.t==='p'?' p':card.t==='t'?' t':' kd');
+    return '<div class="'+cls+'"><div class="ic-ico">'+card.ico+'</div>'
+      +'<div><div class="ic-title">'+card.title+'</div>'
+      +'<div class="ic-body">'+card.body+'</div></div></div>';
+  }).join('');
+}
+
+function buildAccordion(id,items){
+  var c=document.getElementById(id); if(!c) return;
+  c.innerHTML=items.map(function(item,i){
+    return '<div class="acc"><div class="acc-head" onclick="toggleAcc(this)">'
+      +'<div class="acc-title"><span>💬</span>'+item.title+'</div>'
+      +'<span class="acc-arrow">▼</span></div>'
+      +'<div class="acc-body"><div class="acc-inner">'+item.body+'</div></div></div>';
+  }).join('');
+}
+
+function toggleAcc(head){
+  var body=head.nextElementSibling;
+  var arrow=head.querySelector('.acc-arrow');
+  var isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  if(arrow) arrow.style.transform=isOpen?'':'rotate(180deg)';
+}
+
+var doneItems={};
+function buildChecklist(id,items){
+  doneItems={};
+  var c=document.getElementById(id); if(!c) return;
+  c.innerHTML=items.map(function(item,i){
+    return '<div class="cl-item" id="cli'+i+'" onclick="toggleCL('+i+')">'
+      +'<div class="cl-check">✓</div>'
+      +'<div class="cl-text">'+item+'</div></div>';
+  }).join('');
+}
+
+function toggleCL(i){
+  doneItems[i]=!doneItems[i];
+  var el=document.getElementById('cli'+i);
+  if(el) el.classList.toggle('done',!!doneItems[i]);
+}
+</script>
+</body>
+</html>
